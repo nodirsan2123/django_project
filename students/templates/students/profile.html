@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JduProject</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="{% url 'index' %}" class="text-orange-500 text-xl font-bold">JduProject</a>
+            <div class="space-x-4">
+                <a href="{% url 'students' %}" class="text-gray-300 hover:text-orange-400 transition">Students</a>
+                <a href="{% url 'profile' %}" class="text-gray-300 hover:text-orange-400 transition">Profile</a>
+                <a href="{% url 'login' %}" class="text-gray-300 hover:text-orange-400 transition">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="flex-grow flex items-center justify-center">
+        <div class="bg-gray-800 p-10 rounded-xl shadow-lg text-center max-w-md w-full">
+            <h1 class="text-3xl font-bold text-orange-500 mb-6">Profile Sahifasi</h1>
+
+            <p class="text-gray-300 mb-2">
+                <span class="font-semibold text-orange-400">Ism:</span> {{ request.user.username }}
+            </p>
+            <p class="text-gray-300">
+                <span class="font-semibold text-orange-400">Email:</span> {{ request.user.email }}
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 shadow-inner mt-10">
+        <div class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400">
+            &copy; 2025 JduProject. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - JduProject</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="{% url 'index' %}" class="text-orange-500 text-xl font-bold">JduProject</a>
+            <div class="space-x-4">
+                <a href="{% url 'students' %}" class="text-gray-300 hover:text-orange-400 transition">Students</a>
+                <a href="{% url 'profile' %}" class="text-gray-300 hover:text-orange-400 transition">Profile</a>
+                <a href="{% url 'logout' %}" class="text-gray-300 hover:text-orange-400 transition">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-orange-500 mb-6 text-center">Students Ro‘yxati</h1>
+
+        <!-- Search form -->
+        <form method="GET" class="mb-6 flex justify-center gap-2">
+            <input type="text" name="q" placeholder="JDU ID yoki Guruh bo'yicha qidiruv"
+                   value="{{ request.GET.q|default:'' }}"
+                   class="px-4 py-2 rounded-lg w-1/2 bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500">
+            <button type="submit"
+                    class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition font-semibold">
+                Qidirish
+            </button>
+        </form>
+
+        <!-- Students table -->
+        <div class="overflow-x-auto rounded-lg shadow-md">
+            <table class="min-w-full bg-gray-800 text-gray-300">
+                <thead class="bg-gray-700 text-orange-500">
+                    <tr>
+                        <th class="py-3 px-4 text-left">#</th>
+                        <th class="py-3 px-4 text-left">Full Name</th>
+                        <th class="py-3 px-4 text-left">JDU ID</th>
+                        <th class="py-3 px-4 text-left">Guruh</th>
+                        <th class="py-3 px-4 text-left">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr class="border-b border-gray-700 hover:bg-gray-700">
+                        <td class="py-2 px-4">{{ forloop.counter }}</td>
+                        <td class="py-2 px-4">{{ student.full_name }}</td>
+                        <td class="py-2 px-4">{{ student.jdu_id }}</td>
+                        <td class="py-2 px-4">{{ student.group }}</td>
+                        <td class="py-2 px-4 space-x-2">
+                            <a href="{% url 'edit_student' student.id %}"
+                               class="px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Edit</a>
+                            <a href="{% url 'delete_student' student.id %}"
+                               class="px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700 transition">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="py-4 text-center text-gray-400">Hali studentlar yo‘q</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Add student button -->
+        <div class="mt-6 text-center">
+            <a href="{% url 'add_student' %}"
+               class="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition font-semibold">
+               Yangi Talaba Qo‘shish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 shadow-inner mt-10">
+        <div class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400">
+            &copy; 2025 JduProject. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+</body>
+</html>
